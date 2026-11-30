@@ -1,30 +1,25 @@
-import BlogCard from '../../components/BlogCard';
-import AdSenseSlot from '../../components/ads/AdSenseSlot';
+import BlogListing from '@/components/BlogListing';
+import { notFound } from 'next/navigation';
 import { buildMeta } from '@/lib/seo-meta';
 import { blogPosts } from '@/lib/blog-posts';
+import { getBlogPage, blogPageHref, type BlogSearchParams } from '@/lib/blog-pagination';
 
+type Props = { searchParams: Promise<BlogSearchParams> };
 
-export async function generateMetadata() {
+export async function generateMetadata({ searchParams }: Props) {
+  const page = getBlogPage(await searchParams, blogPosts.length);
+  if (page === null) notFound();
   return buildMeta({
-    title: 'AI Text Cleaning Blog - AI Text Cleanup Tools Guides & Tips',
+    title: page === 1 ? 'AI Text Cleaning Blog - AI Text Cleanup Tools Guides & Tips' : `AI Text Cleaning Blog - Page ${page}`,
     description: 'Practical guides for cleaning up AI output, fixing formatting issues, and preparing ChatGPT or Gemini text for documents.',
-    urlPath: '/blog',
+    urlPath: blogPageHref('/blog', page),
   });
 }
 
-export default async function BlogIndexPage() {
-  return (
-    <div className="space-y-6">
-      <div className="ad-slot">
-        <AdSenseSlot className="w-full" />
-      </div>
-      <div className="grid gap-4">
-        {blogPosts.map((post) => (
-          <BlogCard key={post.slug} href={`/blog/${post.slug}`} title={post.title} description={post.description} date={post.date} />
-        ))}
-      </div>
-    </div>
-  );
+export default async function BlogIndexPage({ searchParams }: Props) {
+  const page = getBlogPage(await searchParams, blogPosts.length);
+  if (page === null) notFound();
+  return <BlogListing page={page} basePath="/blog" />;
 }
 
 

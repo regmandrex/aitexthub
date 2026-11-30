@@ -3,6 +3,7 @@ import { siteUrl } from '../lib/seo/url';
 import { toolPages, categoryPages, staticPages } from '../lib/seo/registry';
 import { TOOL_CATEGORIES, CATEGORY_COUNTS } from '../lib/seo/categories';
 import { blogPosts, blogDateToDate } from '../lib/blog-posts';
+import { publishedFor, updatedFor } from '../lib/schema/blog-dates';
 
 // lastModified is only set where we have a real date (blog posts). Reporting
 // `new Date()` on every URL tells Google everything changed on every crawl,
@@ -56,7 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   const newestPostDate = blogPosts
-    .map((post) => blogDateToDate(post.date))
+    .map((post) => new Date(updatedFor(post.slug) ?? publishedFor(post.slug) ?? blogDateToDate(post.date).toISOString()))
     .reduce((latest, d) => (d > latest ? d : latest), new Date(0));
 
   urls.push({
@@ -69,7 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   blogPosts.forEach((post) => {
     urls.push({
       url: `${siteUrl}/blog/${post.slug}`,
-      lastModified: blogDateToDate(post.date),
+      lastModified: new Date(updatedFor(post.slug) ?? publishedFor(post.slug) ?? blogDateToDate(post.date).toISOString()),
       changeFrequency: 'monthly',
       priority: 0.6,
     });

@@ -12,46 +12,12 @@ const nextConfig = {
     minimumCacheTTL: 2592000,
   },
   async headers() {
-    if (process.env.NODE_ENV !== 'production') {
-      return [
-        {
-          // Keep API responses uncached in development, but let Next manage
-          // its own dev assets so client and server bundles stay in sync.
-          source: '/api/:path*',
-          headers: [
-            { key: 'Cache-Control', value: 'no-store' },
-          ],
-        },
-      ];
-    }
-
     return [
-      {
-        // Cache static assets (JS/CSS chunks) for 1 year — they have hashed filenames
-        source: '/_next/static/:path*',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-        ],
-      },
-      {
-        // Cache public assets (images, fonts) for 30 days
-        source: '/brand/:path*',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' },
-        ],
-      },
       {
         // API routes must never be edge-cached
         source: '/api/:path*',
         headers: [
           { key: 'Cache-Control', value: 'no-store' },
-        ],
-      },
-      {
-        // Cache HTML pages at the edge for 30 days (excludes /api and /_next)
-        source: '/((?!api|_next).*)',
-        headers: [
-          { key: 'Cache-Control', value: 'public, s-maxage=2592000, stale-while-revalidate=86400' },
         ],
       },
     ];

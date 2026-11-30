@@ -11,11 +11,11 @@ export default function BlogCard({ title, description, href, date }: BlogCardPro
   return (
     <Link
       href={href}
-      className="group block rounded-2xl border-3 border-black bg-white p-5 shadow-neo-sm transition hover:-translate-y-1 hover:shadow-neo"
+      className="group block border-b border-slate-200 bg-white py-7"
     >
-      <div className="flex items-center justify-between gap-3">
-        <h3 className="text-lg font-semibold text-slate-900 group-hover:text-brand-700">{title}</h3>
-        {date ? <span className="text-xs font-semibold uppercase text-slate-500">{date}</span> : null}
+      <div className="flex flex-col gap-2">
+        {date ? <span className="text-xs text-slate-500">{date}</span> : null}
+        <h2 className="max-w-3xl text-xl font-semibold leading-8 text-slate-900 group-hover:text-teal-700">{title}</h2>
       </div>
       <p className="mt-2 text-sm text-slate-700">{description}</p>
       <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-600">

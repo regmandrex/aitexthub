@@ -184,7 +184,7 @@ function cleanWithOptions(text: string, options: Record<string, boolean>): strin
   }
 
   if (options.quotes) {
-    result = result.replace(/[""]/g, '"').replace(/['']/g, "'");
+    result = result.replace(/[\u201C\u201D]/g, '"').replace(/[\u2018\u2019]/g, "'");
   }
 
   if (options.ellipsis) {

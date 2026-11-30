@@ -1,223 +1,26 @@
-/**
- * Client footer so we can swap the related tool links based on the current page.
- */
-'use client';
-
-import { useMemo } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { getAllTools, getToolBySlug } from '@/lib/tools/registry';
 
-type ToolLink = {
-  slug: string;
-  href: string;
-  label: string;
-  mode?: string;
-};
-
-const WATERMARK_MODES = new Set(['watermark-cleaner', 'watermark-detector']);
-
-function buildToolHref(slug: string) {
-  return slug === '' ? '/' : `/${slug}`;
-}
-
-const quickLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-  { href: '/blog', label: 'Blog' },
+const links = [
+  ['About', '/about'],
+  ['Contact', '/contact'],
+  ['Blog', '/blog'],
+  ['Privacy Policy', '/privacy-policy'],
+  ['Cookie Policy', '/cookie-policy'],
+  ['Terms of Service', '/terms-of-service'],
+  ['Disclaimer', '/disclaimer'],
+  ['Refund Policy', '/refund-policy'],
 ];
-
-const toolsLinks = [
-  { href: '/chatgpt-space-remover', label: 'ChatGPT Space Remover' },
-  { href: '/chatgpt-watermark-remover', label: 'ChatGPT Watermark Remover' },
-  { href: '/strip-html', label: 'Strip HTML' },
-];
-
-const legalLinks = [
-  { href: '/privacy-policy', label: 'Privacy Policy' },
-  { href: '/terms-of-service', label: 'Terms of Service' },
-  { href: '/disclaimer', label: 'Disclaimer' },
-  { href: '/cookie-policy', label: 'Cookie Policy' },
-  { href: '/refund-policy', label: 'Refund Policy' },
-];
-
-const MAX_RELATED = 4;
-
-function hashString(input: string) {
-  let hash = 0;
-  for (let i = 0; i < input.length; i += 1) {
-    hash = (hash * 31 + input.charCodeAt(i)) | 0;
-  }
-  return hash >>> 0;
-}
-
-function seededShuffle<T>(items: T[], seed: number) {
-  const next = [...items];
-  let state = seed || 1;
-  for (let i = next.length - 1; i > 0; i -= 1) {
-    state = (state * 1664525 + 1013904223) >>> 0;
-    const j = state % (i + 1);
-    [next[i], next[j]] = [next[j], next[i]];
-  }
-  return next;
-}
-
-function getSlugFromPathname(pathname: string) {
-  if (!pathname || pathname === '/') {
-    return '';
-  }
-  return pathname.replace(/^\/+/, '').replace(/\/$/, '');
-}
-
-function buildRelatedLinks(pathname: string, sourceTools: ToolLink[]): ToolLink[] {
-  const slug = getSlugFromPathname(pathname);
-  const currentTool = getToolBySlug(slug);
-  const currentHref = buildToolHref(slug);
-  const pool = sourceTools.filter((tool) => tool.href !== currentHref);
-
-  if (!currentTool) {
-    return pool.slice(0, MAX_RELATED);
-  }
-
-  const currentMode = currentTool.mode;
-  if (!currentMode) {
-    return pool.slice(0, MAX_RELATED);
-  }
-
-  let related = pool.filter((tool) => tool.mode === currentMode);
-
-  if (currentMode === 'text-cleaner' && related.length < MAX_RELATED) {
-    related = pool.filter((tool) => tool.mode && !WATERMARK_MODES.has(tool.mode));
-  }
-
-  return related.slice(0, MAX_RELATED);
-}
 
 export default function Footer() {
-  const pathname = usePathname();
-
-  const allTools: ToolLink[] = useMemo(
-    () =>
-      getAllTools().map((tool) => ({
-        slug: tool.slug,
-        href: buildToolHref(tool.slug),
-        label: tool.title,
-        mode: tool.mode,
-      })),
-    []
-  );
-
-  const relatedLinks = useMemo(
-    () => {
-      const safePath = pathname || '/';
-      const seed = hashString(safePath);
-      return buildRelatedLinks(safePath, seededShuffle(allTools, seed));
-    },
-    [pathname, allTools]
-  );
-
   return (
-    <footer className="mt-10 border-t-3 border-black bg-slate-50">
-      <div className="mx-auto max-w-6xl px-4 py-4 text-sm text-slate-800">
-        {relatedLinks.length > 0 ? (
-          <div className="flex flex-wrap items-center gap-2 bg-white px-4 py-3 text-xs text-slate-700">
-            <span className="font-semibold text-slate-800">Discover More:</span>
-            {relatedLinks.map((link, idx) => (
-              <span key={`${link.href}-${link.label}`} className="flex items-center gap-2">
-                <Link href={link.href} className="text-brand-700 hover:underline">
-                  {link.label}
-                </Link>
-                {idx < relatedLinks.length - 1 ? <span className="text-slate-400">-</span> : null}
-              </span>
-            ))}
-          </div>
-        ) : null}
-
-        <div className="mt-6 border-b-3 border-black pb-6" />
-
-        <div className="grid gap-8 pb-6 md:grid-cols-4">
-          <div className="space-y-2">
-            <h3 className="text-xs font-bold uppercase text-slate-900">About</h3>
-            <p>Free utilities that strip hidden Unicode, tidy spacing and get AI-written text ready to publish.</p>
-          </div>
-          <div className="space-y-2">
-            <h3 className="text-xs font-bold uppercase text-slate-900">Explore</h3>
-            <div className="flex flex-col gap-1">
-              {quickLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="hover:text-brand-700"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-          <div className="space-y-2">
-            <h3 className="text-xs font-bold uppercase text-slate-900">Top Tools</h3>
-            <div className="flex flex-col gap-1">
-              {toolsLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="hover:text-brand-700"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-          <div className="space-y-2">
-            <h3 className="text-xs font-bold uppercase text-slate-900">Legal</h3>
-            <div className="flex flex-col gap-1">
-              {legalLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="hover:text-brand-700"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Nominative fair-use notice. Sitewide because ~450 pages target third-party
-            brand keywords (ChatGPT, Gemini, Claude, Midjourney, Turnitin, ...). Full
-            version lives at /disclaimer. */}
-        <div className="mt-6 rounded-lg border-3 border-black bg-amber-50 px-4 py-3 shadow-neo-sm">
-          <h2 className="text-sm font-semibold text-slate-900">Important Disclaimer</h2>
-          <p className="mt-1 text-xs leading-relaxed text-slate-700">
-            Every tool on this site is offered <strong>for educational use only</strong> and should not be used for any
-            other purpose. Product names, company names, trademarks and service marks appear here only{' '}
-            <strong>to inform and explain</strong>; naming them does not imply any endorsement, sponsorship, partnership or
-            approval. We respect the copyrights, trademarks and other intellectual property of their owners and do not
-            intend to infringe on them, and none of these tools are meant to break or get around any service&apos;s terms
-            of use.{' '}
-            <strong>
-              AI Text Cleanup Tools is independent and has no affiliation with, or endorsement from, any brand, company or
-              service referenced on this site.
-            </strong>{' '}
-            Each brand name belongs to its respective owner. You use these tools at your own discretion and risk. Read
-            the{' '}
-            <Link href="/disclaimer" className="font-semibold text-brand-700 hover:underline">
-              full disclaimer
-            </Link>
-            .
-          </p>
-        </div>
-
-        <div className="mt-6 text-center text-xs text-slate-600">
-          © {new Date().getFullYear()}{' '}
-          <Link href="https://aitextcleanuptools.com" className="font-semibold text-slate-800 hover:underline">
-            AI Text Cleaner
-          </Link>
-          . Free tools for cleaning up AI-generated text.{' '}
-          All rights reserved.
-        </div>
+    <footer className="border-t border-slate-200 bg-white">
+      <div className="mx-auto max-w-5xl px-5 py-8 md:px-8">
+        <Link href="/" className="font-semibold">AI Text Cleanup Tools</Link>
+        <nav aria-label="Footer navigation" className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-600">
+          {links.map(([label, href]) => (
+            <Link key={href} href={href} className="hover:text-teal-700 hover:underline">{label}</Link>
+          ))}
+        </nav>
       </div>
     </footer>
   );

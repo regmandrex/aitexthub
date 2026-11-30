@@ -169,7 +169,7 @@ export default async function PrivacyPolicyPage() {
             </div>
             {[
               { name: 'Session cookie', purpose: 'Keeps you logged in to your account', duration: '3 days (rolling)' },
-              { name: 'Google AdSense', purpose: 'Serves relevant ads on free tier pages', duration: 'Varies (set by Google)' },
+              { name: 'Google AdSense (disabled)', purpose: 'Optional advertising on eligible public pages if enabled', duration: 'Varies if enabled (set by Google)' },
               { name: 'Google Analytics', purpose: 'Aggregated site usage statistics (no personal data)', duration: 'Varies (set by Google)' },
             ].map((cookie, i) => (
               <div key={cookie.name} className={`grid grid-cols-3 text-sm ${i < 2 ? 'border-b-3 border-black' : ''}`}>
@@ -180,7 +180,6 @@ export default async function PrivacyPolicyPage() {
             ))}
           </div>
 
-          <p className="mt-3 text-sm text-slate-700">Pro subscribers do not see advertisements, so AdSense cookies are not set for Pro users.</p>
           <p className="mt-2 text-sm text-slate-700">You can opt out of personalized advertising via <a href="https://www.google.com/settings/ads" target="_blank" rel="nofollow noreferrer" className="font-semibold text-violet-700 hover:underline">Google Ads Settings</a> or the <a href="https://www.networkadvertising.org/choices" target="_blank" rel="nofollow noreferrer" className="font-semibold text-violet-700 hover:underline">NAI opt-out page</a>. Disabling cookies will not affect your ability to use AI Text Cleanup Tools.</p>
         </section>
 
@@ -190,7 +189,7 @@ export default async function PrivacyPolicyPage() {
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-purple-700 text-sm font-black text-white shadow-neo-sm">6</span>
             <h2 className="text-lg font-bold text-slate-900">Advertising</h2>
           </div>
-          <p className="text-sm text-slate-700">The free tier of AI Text Cleanup Tools is supported by third-party advertising through Google AdSense. Advertisers and ad networks may use cookies or device identifiers to serve relevant ads. Google and its partners may use the DoubleClick cookie to deliver personalized or non-personalized ads based on your browsing activity.</p>
+          <p className="text-sm text-slate-700">Google AdSense is currently disabled in the site configuration. If we enable advertising, Google and its partners may use cookies or device identifiers to deliver and measure ads. The applicable privacy choices depend on how advertising is configured and where you access the site.</p>
           <p className="mt-2 text-sm text-slate-700"><strong>Your text content is never shared with advertisers.</strong> We deliberately separate ad delivery from tool functionality. Ads do not have access to any text you paste into our tools or any content you process through the Service.</p>
         </section>
 
@@ -207,7 +206,7 @@ export default async function PrivacyPolicyPage() {
               { name: 'Google OAuth', role: 'Optional sign-in method — we receive your name and email from Google' },
               { name: 'Email provider', role: 'Sends transactional emails (verification, password reset) from noreply@aitextcleanuptools.com' },
               { name: 'AI providers', role: 'AI text processing for the Pro humanizer — text is sent via API and not retained after processing' },
-              { name: 'Google AdSense', role: 'Ad delivery on free tier pages' },
+              { name: 'Google AdSense (disabled)', role: 'Optional ad delivery if enabled' },
               { name: 'Google Analytics', role: 'Aggregated, non-personal site usage statistics' },
               { name: 'Database provider', role: 'Secure hosting for account and session data' },
             ].map((service) => (

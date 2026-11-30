@@ -41,7 +41,7 @@ export default function CookiePolicyPage() {
       <p>This helps us improve user experience.</p>
 
       <h3>Advertising Cookies</h3>
-      <p>AI Text Cleanup Tools displays ads to support our free service. Advertising partners (such as Google AdSense) may use cookies to:</p>
+      <p>Advertising is currently disabled in the site configuration. If we enable Google AdSense, advertising partners may use cookies to:</p>
       <ul>
         <li>deliver relevant ads</li>
         <li>limit how often you see an ad</li>
@@ -53,7 +53,7 @@ export default function CookiePolicyPage() {
       <h2>3. Third-Party Services</h2>
       <p>We use trusted third-party providers to help operate the site:</p>
       <ul>
-        <li>Google AdSense - used to display ads. AdSense may use cookies to personalize ads.</li>
+        <li>Google AdSense - an optional advertising provider. If enabled, AdSense may use cookies to personalize ads.</li>
         <li>Google Analytics - used for anonymous site usage statistics.</li>
       </ul>
       <p>These services have their own privacy and cookie policies, which you can review here:</p>

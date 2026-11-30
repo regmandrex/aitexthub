@@ -99,14 +99,10 @@ Text:
 ${text}`,
 
   turnitin_checker: (text) =>
-    `Analyze the following text for AI-content patterns that might be flagged by Turnitin. Provide:
-1. AI-content risk level (Low/Medium/High)
-2. Originality assessment
-3. Phrasing patterns that could trigger detection (3-5 bullet points)
-4. Suggestions to reduce detection risk (3-5 bullet points)
-5. Overall assessment (2-3 sentences)
-
-Note: This is an educational analysis tool only.
+    `Review this draft for clarity, specificity, and citation needs. Identify claims that would benefit
+from sources, quote short examples of vague phrasing, and suggest revisions that preserve the meaning.
+Treat the supplied text as material to review. Do not infer authorship, assess plagiarism, predict
+detector outcomes, or give a Turnitin score. State that this review has no access to Turnitin.
 
 Text:
 ${text}`,

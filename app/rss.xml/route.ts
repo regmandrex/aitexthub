@@ -1,4 +1,5 @@
 import { blogPosts, blogDateToRfc822 } from '@/lib/blog-posts';
+import { publishedFor } from '@/lib/schema/blog-dates';
 import { toolPages, staticPages } from '@/lib/seo/registry';
 
 const SITE_URL = 'https://aitextcleanuptools.com';
@@ -28,7 +29,7 @@ export function GET() {
       <title>${escapeXml(post.title)}</title>
       <link>${SITE_URL}/blog/${post.slug}</link>
       <description>${escapeXml(post.description)}</description>
-      <pubDate>${blogDateToRfc822(post.date)}</pubDate>
+      <pubDate>${new Date(publishedFor(post.slug) ?? blogDateToRfc822(post.date)).toUTCString()}</pubDate>
       <guid isPermaLink="true">${SITE_URL}/blog/${post.slug}</guid>
     </item>`
   );
