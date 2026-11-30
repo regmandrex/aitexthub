@@ -46,10 +46,10 @@ export default function ArticlePage() {
       <section className="mt-8">
         <h2>References</h2>
         <ul>
-          <li><a href="https://www.unicode.org/reports/tr14/">Unicode line breaking</a></li>
-          <li><a href="https://www.unicode.org/reports/tr15/">Unicode normalization forms</a></li>
-          <li><a href="https://www.rfc-editor.org/rfc/rfc4180">RFC 4180 CSV format</a></li>
-          <li><a href="https://docs.python.org/3/reference/lexical_analysis.html">Python lexical analysis</a></li>
+          <li><a href="https://www.unicode.org/reports/tr14/" rel="nofollow">Unicode line breaking</a></li>
+          <li><a href="https://www.unicode.org/reports/tr15/" rel="nofollow">Unicode normalization forms</a></li>
+          <li><a href="https://www.rfc-editor.org/rfc/rfc4180" rel="nofollow">RFC 4180 CSV format</a></li>
+          <li><a href="https://docs.python.org/3/reference/lexical_analysis.html" rel="nofollow">Python lexical analysis</a></li>
         </ul>
       </section>
       <nav aria-label="Related guides" className="mt-8 border-t border-slate-200 pt-5">

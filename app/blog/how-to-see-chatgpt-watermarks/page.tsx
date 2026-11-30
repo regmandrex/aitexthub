@@ -42,7 +42,7 @@ export default function ArticlePage() {
       <section className="mt-8">
         <h2>References</h2>
         <ul>
-          <li><a href="https://www.unicode.org/charts/PDF/U2000.pdf">Unicode General Punctuation code chart</a></li>
+          <li><a href="https://www.unicode.org/charts/PDF/U2000.pdf" rel="nofollow">Unicode General Punctuation code chart</a></li>
         </ul>
       </section>
       <nav aria-label="Related guides" className="mt-8 border-t border-slate-200 pt-5">

@@ -41,8 +41,8 @@ export default function ArticlePage() {
       <section className="mt-8">
         <h2>References</h2>
         <ul>
-          <li><a href="https://support.microsoft.com/en-us/word/training/find-and-replace-text-in-word">Find and replace in Word</a></li>
-          <li><a href="https://support.microsoft.com/en-us/office/inspect-document-b0088a7a-d482-4b87-b762-7c94c7c71e23">Microsoft document inspection guidance</a></li>
+          <li><a href="https://support.microsoft.com/en-us/word/training/find-and-replace-text-in-word" rel="nofollow">Find and replace in Word</a></li>
+          <li><a href="https://support.microsoft.com/en-us/office/inspect-document-b0088a7a-d482-4b87-b762-7c94c7c71e23" rel="nofollow">Microsoft document inspection guidance</a></li>
         </ul>
       </section>
       <nav aria-label="Related guides" className="mt-8 border-t border-slate-200 pt-5">

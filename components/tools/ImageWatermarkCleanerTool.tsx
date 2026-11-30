@@ -1,5 +1,6 @@
 "use client";
 
+import { externalLinkRel } from '@/lib/external-links';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import HumanizerUpsellCard from '../HumanizerUpsellCard';
 
@@ -185,7 +186,7 @@ export function ImageWatermarkCleanerTool({ modelName }: ImageWatermarkCleanerTo
               <img src={result.url} alt="Cleaned output preview" className="max-h-64 w-auto rounded border-3 border-black" />
               <p className="text-xs text-slate-500">Cleaned — {formatBytes(result.size)}, metadata removed</p>
               <a
-                href={result.url}
+                href={result.url} rel={externalLinkRel(result.url)}
                 download={result.name}
                 className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-emerald-700"
               >

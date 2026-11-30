@@ -1,3 +1,4 @@
+import { externalLinkRel } from '@/lib/external-links';
 import Link from 'next/link';
 
 export type BreadcrumbItem = {
@@ -24,7 +25,7 @@ export function Breadcrumbs({ items, className = '' }: BreadcrumbsProps) {
             {i === items.length - 1 ? (
               <span className="font-medium text-slate-900">{item.label}</span>
             ) : (
-              <Link href={item.href} className="hover:text-brand-700 hover:underline">
+              <Link href={item.href} rel={externalLinkRel(item.href)} className="hover:text-brand-700 hover:underline">
                 {item.label}
               </Link>
             )}

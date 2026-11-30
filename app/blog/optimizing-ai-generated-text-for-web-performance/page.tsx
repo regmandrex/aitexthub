@@ -45,8 +45,8 @@ export default function ArticlePage() {
       <section className="mt-8 space-y-3">
         <h2>References</h2>
         <ul>
-          <li><a href="https://web.dev/articles/vitals">Web Vitals and measurement guidance</a></li>
-          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent">MDN textContent</a></li>
+          <li><a href="https://web.dev/articles/vitals" rel="nofollow">Web Vitals and measurement guidance</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent" rel="nofollow">MDN textContent</a></li>
         </ul>
       </section>
       <p className="mt-6">For an actual character-level defect, the <Link href="/ai-text-cleaner">AI Text Cleaner</Link> offers selected transformations. Measure load and interaction behavior separately before attributing a performance change.</p>

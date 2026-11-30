@@ -41,8 +41,8 @@ export default function ArticlePage() {
       <section className="mt-8">
         <h2>References</h2>
         <ul>
-          <li><a href="https://support.google.com/gboard/answer/10742542">Gboard clipboard guidance</a></li>
-          <li><a href="https://spec.commonmark.org/0.31.2/">CommonMark specification</a></li>
+          <li><a href="https://support.google.com/gboard/answer/10742542" rel="nofollow">Gboard clipboard guidance</a></li>
+          <li><a href="https://spec.commonmark.org/0.31.2/" rel="nofollow">CommonMark specification</a></li>
         </ul>
       </section>
       <nav aria-label="Related guides" className="mt-8 border-t border-slate-200 pt-5">

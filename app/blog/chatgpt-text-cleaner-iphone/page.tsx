@@ -41,8 +41,8 @@ export default function ArticlePage() {
       <section className="mt-8">
         <h2>References</h2>
         <ul>
-          <li><a href="https://support.apple.com/guide/iphone/select-cut-copy-and-paste-text-iph1a9cae52c/ios">Select and copy text on iPhone</a></li>
-          <li><a href="https://spec.commonmark.org/0.31.2/">CommonMark specification</a></li>
+          <li><a href="https://support.apple.com/guide/iphone/select-cut-copy-and-paste-text-iph1a9cae52c/ios" rel="nofollow">Select and copy text on iPhone</a></li>
+          <li><a href="https://spec.commonmark.org/0.31.2/" rel="nofollow">CommonMark specification</a></li>
         </ul>
       </section>
       <nav aria-label="Related guides" className="mt-8 border-t border-slate-200 pt-5">

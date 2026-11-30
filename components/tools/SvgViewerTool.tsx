@@ -1,5 +1,6 @@
 'use client';
 
+import { nofollowPreviewLinks } from '@/lib/external-links';
 import { useState } from 'react';
 import HumanizerUpsellCard from '../HumanizerUpsellCard';
 
@@ -27,7 +28,7 @@ export function SvgViewerTool() {
       {isValid && (
         <div className="space-y-2">
           <label className="block text-sm font-medium text-slate-700">Preview</label>
-          <div className="rounded-lg border-3 border-black bg-white p-6 flex items-center justify-center min-h-[200px]" dangerouslySetInnerHTML={{ __html: input }} />
+          <div className="rounded-lg border-3 border-black bg-white p-6 flex items-center justify-center min-h-[200px]" dangerouslySetInnerHTML={{ __html: input }}  ref={node => nofollowPreviewLinks(node)}/>
         </div>
       )}
       {input && !isValid && <p className="text-sm text-amber-600">Paste valid SVG code (must start with &lt;svg&gt;) to preview.</p>}

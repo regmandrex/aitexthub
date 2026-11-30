@@ -50,8 +50,8 @@ export default function ArticlePage() {
       <section className="mt-8 space-y-3">
         <h2>References</h2>
         <ul>
-          <li><a href="https://www.unicode.org/reports/tr15/">Unicode normalization and compatibility distinctions</a></li>
-          <li><a href="https://arxiv.org/abs/2301.10226">Text watermark research uses a distinct detection procedure</a></li>
+          <li><a href="https://www.unicode.org/reports/tr15/" rel="nofollow">Unicode normalization and compatibility distinctions</a></li>
+          <li><a href="https://arxiv.org/abs/2301.10226" rel="nofollow">Text watermark research uses a distinct detection procedure</a></li>
         </ul>
       </section>
       <p className="mt-6">Try the defined-list inspection approach with the <Link href="/invisible-character-detector">Invisible Character Detector</Link> using your retained comparison sample.</p>

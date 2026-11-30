@@ -1,5 +1,6 @@
 'use client';
 
+import { nofollowPreviewLinks } from '@/lib/external-links';
 import { useState } from 'react';
 import HumanizerUpsellCard from '../HumanizerUpsellCard';
 import { marked } from 'marked';
@@ -39,7 +40,7 @@ export function MarkdownToHtmlTool() {
             <button onClick={copy} className={`px-3 py-1 rounded text-xs font-medium transition-colors ${copied ? 'bg-green-500 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white'}`}>{copied ? '✓ Copied!' : 'Copy HTML'}</button>
           </div>
           {preview
-            ? <div className="rounded-lg border-3 border-black bg-white px-4 py-3 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: output }} />
+            ? <div className="rounded-lg border-3 border-black bg-white px-4 py-3 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: output }}  ref={node => nofollowPreviewLinks(node)}/>
             : <textarea readOnly value={output} rows={8} className="w-full rounded-lg border-3 border-black bg-slate-50 px-3 py-2 text-sm font-mono resize-none" />
           }
         </div>

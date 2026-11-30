@@ -1,5 +1,6 @@
 "use client";
 
+import { nofollowPreviewLinks } from '@/lib/external-links';
 import { useState } from 'react';
 import ToolTextArea from './ToolTextArea';
 import HumanizerUpsellCard from '../HumanizerUpsellCard';
@@ -80,7 +81,7 @@ export function TextToHtmlTool() {
       {showPreview && output && (
         <div className="rounded-xl border-3 border-black bg-white p-4">
           <p className="text-xs text-slate-500 mb-2">HTML Preview:</p>
-          <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: output }} />
+          <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: output }}  ref={node => nofollowPreviewLinks(node)}/>
         </div>
       )}
       {output && <HumanizerUpsellCard />}

@@ -1,5 +1,6 @@
 'use client';
 
+import { externalLinkRel } from '@/lib/external-links';
 import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -131,7 +132,7 @@ function LoginForm() {
 
       <p className="mt-6 text-center text-sm text-slate-600">
         New here?{' '}
-        <Link href={`/signup?redirect=${encodeURIComponent(redirect)}`} className="font-semibold text-brand-600 hover:text-brand-700">
+        <Link href={`/signup?redirect=${encodeURIComponent(redirect)}`} rel={externalLinkRel(`/signup?redirect=${encodeURIComponent(redirect)}`)} className="font-semibold text-brand-600 hover:text-brand-700">
           Create an account
         </Link>
       </p>

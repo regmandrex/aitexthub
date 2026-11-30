@@ -1,5 +1,6 @@
 'use client';
 
+import { externalLinkRel } from '@/lib/external-links';
 import { useState } from 'react';
 import HumanizerUpsellCard from '../HumanizerUpsellCard';
 
@@ -77,7 +78,7 @@ export function PlaceholderImageGeneratorTool() {
         </div>
 
         <div className="flex gap-2">
-          <a href={dataUrl} download={`placeholder-${width}x${height}.svg`} className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors">Download SVG</a>
+          <a href={dataUrl} rel={externalLinkRel(dataUrl)} download={`placeholder-${width}x${height}.svg`} className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors">Download SVG</a>
           <button onClick={() => copy(dataUrl, 'dataurl')} className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${copied === 'dataurl' ? 'bg-green-500 text-white' : 'border-3 border-black hover:bg-slate-50 text-slate-700'}`}>{copied === 'dataurl' ? '✓ Copied!' : 'Copy data URL'}</button>
           <button onClick={() => copy(htmlTag, 'html')} className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${copied === 'html' ? 'bg-green-500 text-white' : 'border-3 border-black hover:bg-slate-50 text-slate-700'}`}>{copied === 'html' ? '✓ Copied!' : 'Copy HTML'}</button>
         </div>

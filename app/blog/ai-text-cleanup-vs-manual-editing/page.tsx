@@ -46,8 +46,8 @@ export default function ArticlePage() {
       <section className="mt-8">
         <h2>References</h2>
         <ul>
-          <li><a href="https://www.unicode.org/reports/tr15/">Unicode normalization forms</a></li>
-          <li><a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content">Google guidance on generative content</a></li>
+          <li><a href="https://www.unicode.org/reports/tr15/" rel="nofollow">Unicode normalization forms</a></li>
+          <li><a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content" rel="nofollow">Google guidance on generative content</a></li>
         </ul>
       </section>
       <nav aria-label="Related guides" className="mt-8 border-t border-slate-200 pt-5">

@@ -45,9 +45,9 @@ export default function ArticlePage() {
       <section className="mt-8 space-y-3">
         <h2>References</h2>
         <ul>
-          <li><a href="https://www.unicode.org/faq/utf_bom.html">Unicode encoding and byte-order mark FAQ</a></li>
-          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent">MDN textContent</a></li>
-          <li><a href="https://web.dev/articles/vitals">Web Vitals</a></li>
+          <li><a href="https://www.unicode.org/faq/utf_bom.html" rel="nofollow">Unicode encoding and byte-order mark FAQ</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent" rel="nofollow">MDN textContent</a></li>
+          <li><a href="https://web.dev/articles/vitals" rel="nofollow">Web Vitals</a></li>
         </ul>
       </section>
       <p className="mt-6">The <Link href="/invisible-character-detector">Invisible Character Detector</Link> can inspect a suspected character in a working string. It does not count DOM elements or measure Core Web Vitals.</p>

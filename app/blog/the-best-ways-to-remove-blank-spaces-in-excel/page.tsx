@@ -41,10 +41,10 @@ export default function ArticlePage() {
       <section className="mt-8">
         <h2>References</h2>
         <ul>
-          <li><a href="https://support.microsoft.com/en-us/excel/functions/trim-function">Excel TRIM</a></li>
-          <li><a href="https://support.microsoft.com/en-us/excel/functions/clean-function">Excel CLEAN</a></li>
-          <li><a href="https://learn.microsoft.com/en-us/powerquery-m/text-trim">Power Query Text.Trim</a></li>
-          <li><a href="https://www.rfc-editor.org/rfc/rfc4180">RFC 4180 CSV format</a></li>
+          <li><a href="https://support.microsoft.com/en-us/excel/functions/trim-function" rel="nofollow">Excel TRIM</a></li>
+          <li><a href="https://support.microsoft.com/en-us/excel/functions/clean-function" rel="nofollow">Excel CLEAN</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/powerquery-m/text-trim" rel="nofollow">Power Query Text.Trim</a></li>
+          <li><a href="https://www.rfc-editor.org/rfc/rfc4180" rel="nofollow">RFC 4180 CSV format</a></li>
         </ul>
       </section>
       <nav aria-label="Related guides" className="mt-8 border-t border-slate-200 pt-5">

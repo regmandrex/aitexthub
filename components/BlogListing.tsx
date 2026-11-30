@@ -1,3 +1,4 @@
+import { externalLinkRel } from '@/lib/external-links';
 import Link from 'next/link';
 import BlogCard from './BlogCard';
 import { blogPosts } from '@/lib/blog-posts';
@@ -22,11 +23,11 @@ export default function BlogListing({ page, basePath }: { page: number; basePath
         ))}
       </div>
       <nav aria-label="Article pagination" className="flex flex-wrap items-center justify-center gap-2 py-6 text-sm">
-        {page > 1 && <Link href={blogPageHref(basePath, page - 1)} className="px-3 py-2 hover:underline">Previous</Link>}
+        {page > 1 && <Link href={blogPageHref(basePath, page - 1)} rel={externalLinkRel(blogPageHref(basePath, page - 1))} className="px-3 py-2 hover:underline">Previous</Link>}
         {Array.from({ length: totalPages }, (_, index) => index + 1).map((number) => (
           <Link
             key={number}
-            href={blogPageHref(basePath, number)}
+            href={blogPageHref(basePath, number)} rel={externalLinkRel(blogPageHref(basePath, number))}
             aria-label={`Page ${number}`}
             aria-current={page === number ? 'page' : undefined}
             className={`inline-flex h-10 min-w-10 items-center justify-center rounded border px-2 ${page === number ? 'border-teal-700 bg-teal-700 text-white' : 'border-slate-200 text-slate-700 hover:bg-slate-50'}`}
@@ -34,7 +35,7 @@ export default function BlogListing({ page, basePath }: { page: number; basePath
             {number}
           </Link>
         ))}
-        {page < totalPages && <Link href={blogPageHref(basePath, page + 1)} className="px-3 py-2 hover:underline">Next</Link>}
+        {page < totalPages && <Link href={blogPageHref(basePath, page + 1)} rel={externalLinkRel(blogPageHref(basePath, page + 1))} className="px-3 py-2 hover:underline">Next</Link>}
       </nav>
       <p className="pb-6 text-center text-xs text-slate-500">Page {page} of {totalPages}</p>
     </div>

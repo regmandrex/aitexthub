@@ -1,3 +1,4 @@
+import { externalLinkRel } from '@/lib/external-links';
 import Link from 'next/link';
 
 type BlogCardProps = {
@@ -10,7 +11,7 @@ type BlogCardProps = {
 export default function BlogCard({ title, description, href, date }: BlogCardProps) {
   return (
     <Link
-      href={href}
+      href={href} rel={externalLinkRel(href)}
       className="group block border-b border-slate-200 bg-white py-7"
     >
       <div className="flex flex-col gap-2">

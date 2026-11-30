@@ -1,3 +1,4 @@
+import { externalLinkRel } from '@/lib/external-links';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -156,7 +157,7 @@ export default async function CategoryPage({ params }: PageProps) {
             {otherCategories.map((other) => (
               <Link
                 key={other.slug}
-                href={`/ai-tools/${other.slug}`}
+                href={`/ai-tools/${other.slug}`} rel={externalLinkRel(`/ai-tools/${other.slug}`)}
                 className="group block rounded-xl border-3 border-black bg-white p-4 shadow-neo-sm transition hover:-translate-y-0.5 hover:shadow-neo"
               >
                 <span className="block text-sm font-semibold text-slate-900 group-hover:text-brand-700">

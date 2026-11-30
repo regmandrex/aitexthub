@@ -1,3 +1,4 @@
+import { externalLinkRel } from '@/lib/external-links';
 import Link from 'next/link';
 
 type ToolCardProps = {
@@ -10,7 +11,7 @@ type ToolCardProps = {
 export default function ToolCard({ title, description, href, ctaLabel = 'Open tool' }: ToolCardProps) {
   return (
     <Link
-      href={href}
+      href={href} rel={externalLinkRel(href)}
       className="group block h-full rounded-xl border-3 border-black bg-white p-4 shadow-neo-sm transition-transform hover:-translate-y-0.5 hover:shadow-neo md:p-5"
     >
       <h3 className="text-base font-semibold text-slate-900 md:text-lg">{title}</h3>

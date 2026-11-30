@@ -1,5 +1,6 @@
 'use client';
 
+import { externalLinkRel } from '@/lib/external-links';
 import { useState, useMemo, useCallback } from 'react';
 import Link from 'next/link';
 import type { Tool } from '@/lib/tools/registry';
@@ -131,7 +132,7 @@ export default function SearchableToolsList({ tools }: SearchableToolsListProps)
               <div className="space-y-1">
                 {href ? (
                   <Link
-                    href={href}
+                    href={href} rel={externalLinkRel(href)}
                     className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-500 transition hover:text-brand-700"
                   >
                     {title}
@@ -157,7 +158,7 @@ export default function SearchableToolsList({ tools }: SearchableToolsListProps)
               </div>
               {href ? (
                 <Link
-                  href={href}
+                  href={href} rel={externalLinkRel(href)}
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700 hover:underline"
                 >
                   {items.length === 1

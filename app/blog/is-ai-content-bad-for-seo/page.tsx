@@ -45,8 +45,8 @@ export default function ArticlePage() {
       <section className="mt-8 space-y-3">
         <h2>References</h2>
         <ul>
-          <li><a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content">Google guidance for generative content</a></li>
-          <li><a href="https://developers.google.com/search/docs/essentials/spam-policies">Google Search spam policies</a></li>
+          <li><a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content" rel="nofollow">Google guidance for generative content</a></li>
+          <li><a href="https://developers.google.com/search/docs/essentials/spam-policies" rel="nofollow">Google Search spam policies</a></li>
         </ul>
       </section>
       <p className="mt-6">For a separate formatting check, inspect selected characters with the <Link href="/invisible-character-detector">Invisible Character Detector</Link>. Its output does not evaluate search quality.</p>

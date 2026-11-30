@@ -1,3 +1,4 @@
+import { externalLinkRel } from '@/lib/external-links';
 import Link from 'next/link';
 
 const links = [
@@ -18,7 +19,7 @@ export default function Footer() {
         <Link href="/" className="font-semibold">AI Text Cleanup Tools</Link>
         <nav aria-label="Footer navigation" className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-600">
           {links.map(([label, href]) => (
-            <Link key={href} href={href} className="hover:text-teal-700 hover:underline">{label}</Link>
+            <Link key={href} href={href} rel={externalLinkRel(href)} className="hover:text-teal-700 hover:underline">{label}</Link>
           ))}
         </nav>
       </div>

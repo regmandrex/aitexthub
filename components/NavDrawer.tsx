@@ -1,5 +1,6 @@
 'use client';
 
+import { externalLinkRel } from '@/lib/external-links';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { getAllTools, type Tool } from '@/lib/tools/registry';
@@ -180,7 +181,7 @@ export default function NavDrawer({ open, onClose }: NavDrawerProps) {
                     {group.tools.slice(0, 12).map((tool) => (
                       <Link
                         key={tool.slug}
-                        href={`/${tool.slug}`}
+                        href={`/${tool.slug}`} rel={externalLinkRel(`/${tool.slug}`)}
                         onClick={onClose}
                         className="block rounded-lg px-6 py-2 text-xs text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                       >

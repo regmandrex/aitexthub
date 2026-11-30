@@ -45,7 +45,7 @@ export default function ArticlePage() {
       <section className="mt-8 space-y-3">
         <h2>References</h2>
         <ul>
-          <li><a href="https://arxiv.org/abs/2304.02819">Detector fairness study and its evaluation context</a></li>
+          <li><a href="https://arxiv.org/abs/2304.02819" rel="nofollow">Detector fairness study and its evaluation context</a></li>
         </ul>
       </section>
       <p className="mt-6">If an allowed submission has a copied-formatting defect, the <Link href="/invisible-character-detector">Invisible Character Detector</Link> can inspect a working copy. Keep the assistance policy and required disclosure as separate requirements.</p>

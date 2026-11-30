@@ -46,8 +46,8 @@ export default function ArticlePage() {
       <section className="mt-8 space-y-3">
         <h2>References</h2>
         <ul>
-          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent">MDN textContent and child-node behavior</a></li>
-          <li><a href="https://web.dev/articles/vitals">Core Web Vitals definitions and measurement</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent" rel="nofollow">MDN textContent and child-node behavior</a></li>
+          <li><a href="https://web.dev/articles/vitals" rel="nofollow">Core Web Vitals definitions and measurement</a></li>
         </ul>
       </section>
       <p className="mt-6">The <Link href="/ai-text-cleaner">AI Text Cleaner</Link> changes selected text characters. Use browser tools to measure the separate DOM and rendering questions in this article.</p>

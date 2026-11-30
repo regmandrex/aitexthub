@@ -47,9 +47,9 @@ export default function ArticlePage() {
       <section className="mt-8">
         <h2>References</h2>
         <ul>
-          <li><a href="https://docs.python.org/3/reference/lexical_analysis.html">Python lexical analysis</a></li>
-          <li><a href="https://spec.commonmark.org/0.31.2/">CommonMark specification</a></li>
-          <li><a href="https://www.rfc-editor.org/rfc/rfc4180">RFC 4180 CSV format</a></li>
+          <li><a href="https://docs.python.org/3/reference/lexical_analysis.html" rel="nofollow">Python lexical analysis</a></li>
+          <li><a href="https://spec.commonmark.org/0.31.2/" rel="nofollow">CommonMark specification</a></li>
+          <li><a href="https://www.rfc-editor.org/rfc/rfc4180" rel="nofollow">RFC 4180 CSV format</a></li>
         </ul>
       </section>
       <nav aria-label="Related guides" className="mt-8 border-t border-slate-200 pt-5">

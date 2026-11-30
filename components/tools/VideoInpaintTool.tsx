@@ -1,5 +1,6 @@
 'use client';
 
+import { externalLinkRel } from '@/lib/external-links';
 import { useRef, useState, useCallback } from 'react';
 import HumanizerUpsellCard from '../HumanizerUpsellCard';
 import AuthModal from '../AuthModal';
@@ -255,7 +256,7 @@ export default function VideoInpaintTool(_props: VideoInpaintToolProps) {
         </button>
         {resultUrl ? (
           <a
-            href={resultUrl}
+            href={resultUrl} rel={externalLinkRel(resultUrl)}
             download
             className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-emerald-700"
           >

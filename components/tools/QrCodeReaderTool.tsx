@@ -1,5 +1,6 @@
 'use client';
 
+import { externalLinkRel } from '@/lib/external-links';
 import { useRef, useState } from 'react';
 import jsQR from 'jsqr';
 
@@ -115,7 +116,7 @@ export function QrCodeReaderTool() {
               <a
                 href={result}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel={externalLinkRel(result, "noopener noreferrer")}
                 className="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-700 text-white text-sm font-medium transition-colors"
               >
                 Open URL
